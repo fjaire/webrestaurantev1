@@ -125,3 +125,27 @@ VALUES
         CURRENT_TIMESTAMP,
         1
     );
+
+UPDATE productos
+SET
+    fk_categoria_id = 2
+WHERE
+    id = 1;
+
+UPDATE productos
+SET
+    fk_categoria_id = 2
+WHERE
+    id = 2;
+
+UPDATE productos
+SET
+    fk_categoria_id = 2
+WHERE
+    id = 3;
+
+UPDATE productos
+SET
+    fk_categoria_id = 3
+WHERE
+    id = 4;

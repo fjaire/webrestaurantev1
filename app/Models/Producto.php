@@ -11,7 +11,7 @@ class Producto extends Model
 
     protected $table = 'productos';
 
-    protected $fillable = ['nombre', 'descripcion', 'precio', 'descuento', 'iva', 'ruta_imagen', 'fecha_creacion', 'fk_usuario_id'];
+    protected $fillable = ['nombre', 'descripcion', 'precio', 'descuento', 'iva', 'ruta_imagen', 'ingredientes', 'created_at', 'fk_usuario_id'];
 
     // La tabla no tiene columnas created_at / updated_at
     public $timestamps = false;
@@ -20,6 +20,12 @@ class Producto extends Model
         'precio' => 'float',
         'descuento' => 'integer',
         'iva' => 'integer',
-        'fecha_creacion' => 'datetime',
+        'created_at' => 'datetime',
     ];
+
+    // Relación: un producto pertenece a una categoría
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'fk_categoria_id');
+    }
 }

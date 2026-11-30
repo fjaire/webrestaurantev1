@@ -38,6 +38,11 @@
                 <input type="text" id="ruta_imagen" name="ruta_imagen" value="{{ $producto->ruta_imagen }}"
                     class="form-control" placeholder="ej: productos/pizza.jpg" required>
             </div>
+            <div class="form-group">
+                <label for="ingredientes">Ingredientes:</label>
+                <textarea id="ingredientes" name="ingredientes" class="form-control" rows="3"
+                    placeholder="ej: harina, tomate, queso mozzarella" required>{{ $producto->ingredientes }}</textarea>
+            </div>
             @if (isset($errors) && $errors->any())
                 <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
                     <div class="toast align-items-center text-bg-danger border-0" id="toastError" role="alert"
@@ -57,9 +62,9 @@
                 </div>
             @endif
             <div class="form-group">
-                <label for="fecha_creacion">Fecha creación:</label>
-                <input type="datetime-local" id="fecha_creacion" name="fecha_creacion"
-                    value="{{ $producto->fecha_creacion?->format('Y-m-d\TH:i') }}" class="form-control" required>
+                <label for="created_at">Fecha creación:</label>
+                <input type="datetime-local" id="created_at" name="created_at"
+                    value="{{ $producto->created_at?->format('Y-m-d\TH:i') }}" class="form-control" required>
             </div>
             <div class="form-group">
                 <label for="fk_usuario_id">Usuario:</label>
